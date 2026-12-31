@@ -44,19 +44,19 @@ Email: [1473517806@qq.com](mailto:1473517806@qq.com)
 #### 工具箱
 
 **[zhaowen-mcp](https://github.com/zhuobichen/zhaowen-mcp)**  
-15 个自用 MCP 服务，供 Claude Code 等客户端调用：网页搜索与抓取、知识库读写、只读查 QQ 邮箱、逐小时天气、小红书发布、表情包检索、模型配置管理等。
+面向 Claude Code 等客户端的 MCP 服务，涵盖网页检索、知识库、邮件、天气、模型配置与内容发布。
 
 **[zhaowen-skill](https://github.com/zhuobichen/zhaowen-skill)**  
-可复用的 Skill 合集（Claude Code / Agent Skill 格式），分自制与上游迁入两类：公众号排版、长文写作、科研绘图与文献、CNKI / Zotero、本机取证、手机与浏览器操作。第三方目录保留上游 LICENSE。
+面向 Agent 的技能目录，涵盖写作排版、科研绘图、文献管理和浏览器操作。使用第三方条目前请核对来源与许可。
 
 **[zhaowen-dsh](https://github.com/zhuobichen/zhaowen-dsh)**  
-DSH 插件与工具集，27 个包：会话管理、沙箱与权限、生图生视频、跨工具会话迁移、远程执行、MCP 桥接，外加一个 TUI 前端和一个独立终端客户端。
+DSH 插件和终端工具，支持会话管理与迁移、沙箱权限配置、媒体生成、远程执行和 MCP 桥接。
 
 **[zhaowen-agent](https://github.com/zhuobichen/zhaowen-agent)**  
-智能体控制经验的笔记本，不是成型产品：上下文怎么量、怎么砍，MCP 怎么按需挂载，改配置要不要重启——存方法不存实现，另有些练习性的小工具。
+Agent 实践笔记与小工具，记录上下文用量分析、MCP 按需加载与配置变更验证方法。
 
 **[zhaowen-apps](https://github.com/zhuobichen/zhaowen-apps)**  
-自用的 App 与桌面软件合集。目前两个 Android App（Java · Material3，APK 在 Releases）：会说话的手机地图（高德 + DeepSeek Agent，主打骑行导航）；卷灵——拍试卷录像交给自己的电脑解析，答案回传手机，手机只是遥控器。
+移动和桌面应用合集，包括 MapMate 骑行导航、卷灵试卷识别、灵台电子书阅读器和会话监视器。
 
 ### <img width="27" height="27" align="middle" src="./assets/yue/observatory.svg" alt="🧭" /> Code Observatory
 
