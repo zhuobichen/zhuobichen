@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
+import { scanRadar } from './radar-slice.mjs';
+
 for (const value of ['2,720', null]) {
   test(value ? 'second render preserves the count' : 'missing input leaves the original intact', t => {
     const cwd = mkdtempSync(join(tmpdir(), 'profile-'));
@@ -69,6 +71,20 @@ test('accepts formatting changes and preserves the rest of the document', t => {
   assert.ok(output.includes('>2,720</text>'));
 });
 
+test('expectation comes from the radar group, not the first Commit title in the document', t => {
+  // A legend (or any earlier chart) may carry a `Commit` title of its own. The
+  // old expectation regex scanned the whole document and took that 88, so a
+  // correct rewrite was reported as a failure. Only the radar group is rewritten.
+  const legend = '<g id="legend"><text>Commit<title>88</title></text></g>';
+  const svg = '<svg>' + legend + marker + metric + '</g></svg>';
+  assert.equal(scanRadar(svg).count, '2,720');
+  const { code, output } = render(t, svg);
+  assert.equal(code, 0);
+  assert.ok(output.includes('>2,720</text>'));
+  assert.ok(!output.includes('>88</text>'));
+  assert.ok(output.startsWith('<svg>' + legend));
+});
+
 test('ambiguous or malformed metric input is left untouched', t => {
   for (const content of [metric + other, metric.replace('2,720', '2,,7'), '<!--' + metric + '-->']) {
     const svg = '<svg>' + marker + content + '</g></svg>';
@@ -86,8 +102,10 @@ test('all tracked chart variants keep their own count across two runs', t => {
     const svg = readFileSync(new URL(file, dir), 'utf8');
     const run = render(t, svg);
     assert.equal(run.code, 0, file);
-    const original = svg.match(/>Commit<title>([\d,]+)<\/title>/);
-    if (original) assert.ok(run.output.includes('>' + original[1] + '</text>'), file);
+    // Same slice the script reads, via radar-slice.mjs. A `Commit` title
+    // elsewhere in the document is not this document's radar metric.
+    const { count } = scanRadar(svg);
+    if (count !== null) assert.ok(run.output.includes('>' + count + '</text>'), file);
     else assert.equal(run.output, svg, file);
     const again = render(t, run.output);
     assert.equal(again.code, 0, file);
